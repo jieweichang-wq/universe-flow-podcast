@@ -2,7 +2,7 @@ import React from 'react';
 import { Play, Sparkles, Heart, Radio, Headphones, Calendar, Compass } from 'lucide-react';
 import InstagramIcon from './InstagramIcon';
 
-export default function HeroSection({ latestEpisode, onPlayEpisode, onOpenTreeHole }) {
+export default function HeroSection({ latestEpisode, totalEpisodes, onPlayEpisode, onOpenTreeHole }) {
   return (
     <section className="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
       {/* Background ambient glow circles */}
@@ -39,7 +39,7 @@ export default function HeroSection({ latestEpisode, onPlayEpisode, onOpenTreeHo
                 className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-sky-500 hover:from-purple-500 hover:to-sky-400 text-white font-semibold text-sm sm:text-base flex items-center gap-2.5 shadow-xl shadow-purple-600/30 hover:shadow-purple-500/50 active:scale-95 transition-all"
               >
                 <Play className="w-5 h-5 fill-current" />
-                收聽最新第 {latestEpisode?.episodeNumber || 306} 集
+                收聽最新第 {latestEpisode?.episodeNumber || totalEpisodes} 集
               </button>
 
               <a
@@ -67,7 +67,7 @@ export default function HeroSection({ latestEpisode, onPlayEpisode, onOpenTreeHo
             <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
               <div className="text-center lg:text-left">
                 <div className="text-2xl font-bold text-slate-100 flex items-center justify-center lg:justify-start gap-1">
-                  <span>306+</span>
+                  <span>{totalEpisodes || latestEpisode?.episodeNumber}+</span>
                   <Headphones className="w-4 h-4 text-sky-400" />
                 </div>
                 <div className="text-xs text-slate-400 mt-0.5">累積深層單集</div>

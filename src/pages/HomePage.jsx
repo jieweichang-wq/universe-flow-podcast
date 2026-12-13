@@ -19,10 +19,11 @@ export default function HomePage({
       {/* Hero Section */}
       <HeroSection
         latestEpisode={episodes[0]}
+        totalEpisodes={episodes.length}
         onPlayEpisode={onPlayEpisode}
       />
 
-      {/* 306+ Episodes Catalog */}
+      {/* Episodes Catalog */}
       <EpisodeList
         episodes={episodes}
         currentEpisode={currentEpisode}

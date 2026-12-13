@@ -4,6 +4,9 @@ import path from 'path';
 async function extract() {
   console.log('Fetching RSS from Firstory...');
   const res = await fetch('https://feed.firstory.me/rss/user/ckpp8gmtxcbi708463itdb0t5');
+  if (!res.ok) {
+    throw new Error(`Failed to fetch Firstory RSS: HTTP ${res.status} ${res.statusText}`);
+  }
   const xml = await res.text();
 
   const getTag = (str, tag) => {
@@ -17,6 +20,9 @@ async function extract() {
   };
 
   const items = xml.split('<item>').slice(1);
+  if (items.length === 0) {
+    throw new Error('Parsed 0 episodes from RSS feed; aborting write to preserve existing data.');
+  }
   const episodes = items.map((item, idx) => {
     const title = getTag(item, 'title');
     const pubDate = getTag(item, 'pubDate');
@@ -79,9 +85,45 @@ async function extract() {
   const targetDir = path.resolve('src', 'data');
   if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
 
-  fs.writeFileSync(path.join(targetDir, 'podcast.json'), JSON.stringify(podcastInfo, null, 2), 'utf-8');
-  fs.writeFileSync(path.join(targetDir, 'episodes.json'), JSON.stringify(episodes, null, 2), 'utf-8');
+  const episodesPath = path.join(targetDir, 'episodes.json');
+  const podcastPath = path.join(targetDir, 'podcast.json');
+  const newEpisodesJson = JSON.stringify(episodes, null, 2);
+  const forceWrite = process.argv.includes('--force');
+
+  // Compare core episode metadata so rotating Firstory DAI ads alone don't create noisy commits
+  const toSignature = (list) =>
+    JSON.stringify(
+      list.map((ep) => ({
+        id: ep.id,
+        episodeNumber: ep.episodeNumber,
+        title: ep.title,
+        pubDate: ep.pubDate,
+        duration: ep.duration,
+        audioUrl: ep.audioUrl,
+        cover: ep.cover
+      }))
+    );
+
+  let prevEpisodes = [];
+  if (fs.existsSync(episodesPath)) {
+    try {
+      prevEpisodes = JSON.parse(fs.readFileSync(episodesPath, 'utf-8'));
+    } catch {
+      prevEpisodes = [];
+    }
+  }
+
+  if (!forceWrite && prevEpisodes.length > 0 && toSignature(prevEpisodes) === toSignature(episodes)) {
+    console.log(`No new or updated episodes detected (${episodes.length} episodes already up to date).`);
+    return;
+  }
+
+  fs.writeFileSync(podcastPath, JSON.stringify(podcastInfo, null, 2), 'utf-8');
+  fs.writeFileSync(episodesPath, newEpisodesJson, 'utf-8');
   console.log(`Successfully saved ${episodes.length} episodes to src/data!`);
 }
 
-extract().catch(console.error);
+extract().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

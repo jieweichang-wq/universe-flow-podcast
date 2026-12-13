@@ -23,7 +23,13 @@ export default function EpisodeList({ episodes, currentEpisode, isPlaying, onPla
   const visibleEpisodes = filteredEpisodes.slice(0, visibleCount);
 
   const cleanDescription = (html) => {
-    return html.replace(/<[^>]*>?/gm, '').replace(/&nbsp;/g, ' ').trim();
+    const adMarker = '—— 以上為 Firstory Podcast 廣告 ——';
+    let source = html || '';
+    const adIdx = source.indexOf(adMarker);
+    if (adIdx !== -1) {
+      source = source.slice(adIdx + adMarker.length);
+    }
+    return source.replace(/<[^>]*>?/gm, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   };
 
   return (
@@ -34,7 +40,7 @@ export default function EpisodeList({ episodes, currentEpisode, isPlaying, onPla
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-950/60 border border-sky-500/30 text-sky-300 text-xs font-semibold mb-3">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>306+ 集心靈音訊庫</span>
+              <span>共 {episodes.length} 集心靈音訊庫</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">
               探索宇宙流全單集

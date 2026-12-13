@@ -3,7 +3,7 @@ import { Sparkles, Mail, Rss, ExternalLink, Heart } from 'lucide-react';
 import InstagramIcon from './InstagramIcon';
 import YoutubeIcon from './YoutubeIcon';
 
-export default function Footer({ onNavigateBlog, onNavigateHome }) {
+export default function Footer({ totalEpisodes, onNavigateBlog, onNavigateHome }) {
   return (
     <footer className="bg-[#05070d] border-t border-slate-800/80 text-slate-400 py-16 pb-28 md:pb-24 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,7 +43,7 @@ export default function Footer({ onNavigateBlog, onNavigateHome }) {
             <ul className="space-y-2.5 text-xs">
               <li>
                 <a href="#episodes" className="hover:text-white transition-colors">
-                  最新單集 (306+集)
+                  最新單集 ({totalEpisodes} 集)
                 </a>
               </li>
               <li>

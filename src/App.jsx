@@ -80,6 +80,7 @@ export default function App() {
         {/* Navigation Bar */}
         <Navbar
           currentPage={currentPage}
+          totalEpisodes={episodesData.length}
           onNavigateHome={handleNavigateHome}
           onNavigateBlog={handleNavigateBlog}
         />
@@ -115,6 +116,7 @@ export default function App() {
 
         {/* Global Footer */}
         <Footer
+          totalEpisodes={episodesData.length}
           onNavigateHome={handleNavigateHome}
           onNavigateBlog={handleNavigateBlog}
         />

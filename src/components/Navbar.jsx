@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles, Radio, BookOpen, ShoppingBag, Menu, X, Rss } from 'lucide-react';
 import InstagramIcon from './InstagramIcon';
 
-export default function Navbar({ currentPage, onNavigateHome, onNavigateBlog }) {
+export default function Navbar({ currentPage, totalEpisodes, onNavigateHome, onNavigateBlog }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (sectionId) => {
@@ -144,7 +144,7 @@ export default function Navbar({ currentPage, onNavigateHome, onNavigateBlog }) 
             className="w-full text-left px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 flex items-center gap-2.5"
           >
             <Radio className="w-4 h-4 text-sky-400" />
-            最新單集 (306+集)
+            最新單集 ({totalEpisodes} 集)
           </button>
           <button
             onClick={() => handleNavClick('about')}
